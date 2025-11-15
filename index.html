@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>التقويم الهجري الميلادي</title>
+
+<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.json">
+
+<!-- Amiri Font -->
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<!-- Dark mode based on system preference -->
+<meta name="color-scheme" content="light dark">
+</head>
+
+<body>
+
+<!-- Dark Mode Toggle -->
+<div class="theme-toggle">
+    <label class="switch">
+        <input type="checkbox" id="themeSwitch" onchange="toggleTheme()">
+        <span class="slider round"></span>
+    </label>
+    <span class="theme-label">🌙 الوضع الليلي / Dark Mode</span>
+</div>
+
+<div class="container">
+
+    <h1 class="title">
+        التقويم الهجري – الميلادي
+        <br>
+        <span class="subtitle">Islamic – Gregorian Calendar</span>
+    </h1>
+
+    <!-- CITY INPUT -->
+    <div class="controls">
+        <input type="text" id="cityInput" placeholder="اسم المدينة / Enter city" onkeyup="updateCity()">
+        
+        <!-- Calendar Type -->
+        <select id="calType" onchange="buildCalendar()">
+            <option value="greg">ميلادي (Gregorian)</option>
+            <option value="hijri">هجري (Hijri)</option>
+        </select>
+
+        <!-- Year Select -->
+        <select id="yearSelect" onchange="yearChanged()"></select>
+
+        <!-- Printing Buttons -->
+        <button onclick="printCurrentMonth()">🖨 طباعة الشهر الحالي</button>
+        <button onclick="openRangeModal()">🖨 طباعة مدى من الأشهر</button>
+        <button onclick="printFullYear()">🖨 طباعة السنة كاملة</button>
+    </div>
+
+    <!-- MONTH NAVIGATION -->
+    <div class="nav">
+        <button onclick="prevMonth()">◀ السابق / Previous</button>
+        <button onclick="nextMonth()">التالي / Next ▶</button>
+    </div>
+
+    <!-- CALLIGRAPHY HEADER -->
+    <div id="calligraphyHolder"></div>
+
+    <!-- THE CALENDAR -->
+    <div id="calendarArea"></div>
+
+</div>
+
+<!-- RANGE MODAL -->
+<div id="rangeModal" class="modal">
+    <div class="modal-content">
+        <h2>حدد مدى الأشهر للطباعة</h2>
+        <label>من الشهر:</label>
+        <input type="number" id="rangeStart" min="1" max="12">
+
+        <label>إلى الشهر:</label>
+        <input type="number" id="rangeEnd" min="1" max="12">
+
+        <button onclick="printRange()">طباعة</button>
+        <button onclick="closeRangeModal()">إغلاق</button>
+    </div>
+</div>
+
+<script src="moon.js"></script>
+<script src="calendar.js"></script>
+
+<!-- Register service worker -->
+<script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
+}
+</script>
+
+</body>
+</html>

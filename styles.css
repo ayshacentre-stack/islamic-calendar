@@ -1,0 +1,288 @@
+/* ===========================================================
+   GLOBAL STYLES
+=========================================================== */
+
+body {
+    font-family: "Amiri", serif;
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s, color 0.3s;
+    direction: rtl;
+}
+
+:root {
+    --bg: #f6f6f6;
+    --text: #000;
+    --card-bg: #fff;
+    --border: #ccc;
+    --friday-bg: #eaf6ea;
+    --event-bg: #fff8d2;
+}
+
+body.dark {
+    --bg: #1d1f21;
+    --text: #f0f0f0;
+    --card-bg: #2a2d2f;
+    --border: #555;
+    --friday-bg: #233427;
+    --event-bg: #5e4d00;
+}
+
+/* ===========================================================
+   TOP CONTROLS AND TOGGLES
+=========================================================== */
+
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 10px 20px;
+}
+
+.theme-label {
+    margin-right: 10px;
+    font-size: 16px;
+}
+
+/* Toggle switch */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 55px;
+    height: 28px;
+}
+
+.switch input {
+    display: none;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    background-color: #ccc;
+    top: 0; left: 0; right: 0; bottom: 0;
+    transition: .4s;
+    border-radius: 28px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 22px;
+    width: 22px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: #2196F3;
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+/* ===========================================================
+   CONTAINER + TITLE
+=========================================================== */
+
+.container {
+    width: 95%;
+    margin: 0 auto;
+}
+
+.title {
+    text-align: center;
+    font-size: 34px;
+    margin: 15px 0 0;
+}
+
+.subtitle {
+    font-size: 20px;
+    display: block;
+    margin-top: -5px;
+    opacity: 0.8;
+}
+
+/* ===========================================================
+   CONTROLS
+=========================================================== */
+
+.controls {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.controls select,
+.controls input,
+.controls button {
+    padding: 8px 15px;
+    font-family: inherit;
+    font-size: 16px;
+    margin: 3px;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text);
+}
+
+/* ===========================================================
+   NAVIGATION BUTTONS
+=========================================================== */
+
+.nav {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.nav button {
+    padding: 10px 20px;
+    font-size: 18px;
+    font-family: inherit;
+    margin: 3px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    cursor: pointer;
+}
+
+/* ===========================================================
+   CALENDAR TABLE
+=========================================================== */
+
+table.calendar {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card-bg);
+    margin-bottom: 30px;
+    box-shadow: 0 0 6px rgba(0,0,0,.15);
+}
+
+th, td {
+    border: 1px solid var(--border);
+    padding: 6px;
+    vertical-align: top;
+    height: 110px;
+    position: relative;
+}
+
+th {
+    background: var(--border);
+}
+
+.daynum {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.subdate {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.friday {
+    background: var(--friday-bg) !important;
+}
+
+.event {
+    background: var(--event-bg) !important;
+}
+
+.moon {
+    font-size: 20px;
+    position: absolute;
+    top: 5px;
+    left: 5px;
+}
+
+.eclipse {
+    font-size: 18px;
+    color: #d9534f;
+    position: absolute;
+    bottom: 5px;
+    left: 5px;
+}
+
+/* ===========================================================
+   CALLIGRAPHY HEADER
+=========================================================== */
+
+#calligraphyHolder {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.calligraphy {
+    width: 200px;
+    height: auto;
+}
+
+/* ===========================================================
+   MODAL FOR RANGE OF MONTHS
+=========================================================== */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    inset: 0;
+    background: rgba(0,0,0,.6);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: var(--card-bg);
+    color: var(--text);
+    padding: 20px;
+    min-width: 300px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    text-align: center;
+}
+
+/* ===========================================================
+   RESPONSIVE DESIGN
+=========================================================== */
+
+@media(max-width: 800px) {
+
+    th, td {
+        height: 90px;
+        font-size: 14px;
+    }
+
+    .daynum {
+        font-size: 16px;
+    }
+
+    .moon {
+        font-size: 16px;
+    }
+}
+
+@media(max-width: 550px) {
+
+    table.calendar {
+        font-size: 12px;
+    }
+
+    .daynum {
+        font-size: 14px;
+    }
+
+    .nav button {
+        width: 45%;
+        font-size: 16px;
+    }
+
+    .controls select,
+    .controls input,
+    .controls button {
+        width: 95%;
+        margin-bottom: 6px;
+    }
+}
